@@ -1,5 +1,10 @@
 # 随堂测题库
 
+**在线访问：** <https://eins19c.github.io/quiz-bank/>  
+**GitHub 仓库：** <https://github.com/Eins19C/quiz-bank>（Public）
+
+已通过 GitHub Pages 部署（`main` 分支根目录），后续推送到 `main` 会自动更新线上网站。在线版和仓库均为公开访问；「易错题」记录保存在各设备浏览器的 `localStorage` 中，不会跨设备同步。
+
 一个可直接双击打开的三课程学习网站，包含「随堂测」「管理信息系统」「数据挖掘与机器学习」三个独立板块：
 
 - **客观题**（单选、多选、判断）：每轮随机打乱出题顺序，作答后立即反馈；答错显示正确答案，有解析时才显示解析（不编造）。
@@ -84,6 +89,8 @@ python -m http.server 8765 --bind 127.0.0.1
 
 ```
 随堂测刷题网站/
+├─ .nojekyll                         # 关闭 GitHub Pages 的 Jekyll 处理
+├─ robots.txt                        # 禁止搜索引擎收录（仅提示，不是访问控制）
 ├─ index.html                        # 门户 / 课程页 / 主观题板块 / 答题页 / 结果页
 ├─ styles.css                        # 视觉样式与响应式布局
 ├─ app.js                            # 课程切换、洗牌、判题、反馈、主观题筛选搜索等逻辑
