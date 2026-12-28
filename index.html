@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="三门课程刷题与主观题查阅：随堂测、管理信息系统、数据挖掘与机器学习。客观题随机乱序、即时反馈，主观题直接查看题目与参考答案。">
+  <meta name="color-scheme" content="light">
+  <title>随堂测题库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="随堂测题库">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-mark-check">✓</span></span>
+        <span class="brand-text"><strong>随堂测</strong><span>题库</span></span>
+      </div>
+      <button type="button" class="quit-btn" id="quitBtn" hidden>退出本轮</button>
+    </header>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      <!-- 门户首页：三门课程 -->
+      <section class="screen screen-portal" id="screenPortal" aria-labelledby="portalTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>三课程 · 分开练更清楚</p>
+            <h1 id="portalTitle">选一门课，<br><span class="hero-accent">把重点一题题拿下。</span></h1>
+            <p class="hero-lead">三门课程各自成板块，刷题互不混抽。<br>客观题随机乱序、作答立即反馈；主观题单独成区，题目与答案直接看。</p>
+            <div class="portal-stats" id="portalStats" aria-label="题库总览"></div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="mock-card mock-card-back"></div>
+            <div class="mock-card mock-card-mid"></div>
+            <div class="mock-card mock-card-front">
+              <div class="mock-top"><span class="mock-tag">单选题</span><span class="mock-step">12 / 299</span></div>
+              <div class="mock-topic">第一章 · 管理信息系统</div>
+              <div class="mock-question"><span></span><span></span></div>
+              <div class="mock-option"><b>A</b><i></i></div>
+              <div class="mock-option is-correct"><b>B</b><i></i><em>✓</em></div>
+              <div class="mock-option"><b>C</b><i></i></div>
+              <div class="mock-option"><b>D</b><i></i></div>
+            </div>
+            <div class="mock-feedback">
+              <span class="mock-feedback-icon">✓</span>
+              <div><strong>回答正确</strong><i></i></div>
+            </div>
+            <div class="mock-chip">↻ 随机打乱</div>
+          </div>
+        </div>
+
+        <p class="load-error portal-notice" id="portalNotice" hidden></p>
+
+        <section class="course-section" aria-labelledby="courseSectionTitle">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">课程板块</p>
+              <h2 id="courseSectionTitle">选择要练习的课程</h2>
+            </div>
+            <p class="section-note">每门课程独立选择范围，进度互不影响</p>
+          </div>
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="feature-row" aria-label="使用说明">
+          <article class="feature-item">
+            <span class="feature-num">01</span>
+            <h3>每轮随机乱序</h3>
+            <p>每次开始或重练都会重新洗牌，题目不按原文档顺序出现，避免形成位置记忆。</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">02</span>
+            <h3>作答立刻知道</h3>
+            <p>单选、判断点击即判，多选确认后判定；答错自动展示正确答案，有解析时一并显示。</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">03</span>
+            <h3>主观题直接查阅</h3>
+            <p>两门新课程的名词解释与简答题单独成区，题目和参考答案同屏展示，不参与抽题与判分。</p>
+          </article>
+        </section>
+      </section>
+
+      <!-- 课程页：客观题刷题 + 主观题板块 -->
+      <section class="screen screen-course" id="screenCourse" aria-labelledby="courseTitle" hidden>
+        <div class="course-topline">
+          <button type="button" class="back-link" id="backToPortalBtn"><span aria-hidden="true">←</span> 全部课程</button>
+        </div>
+
+        <header class="course-hero">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span id="courseKicker">课程板块</span></p>
+          <h1 id="courseTitle" tabindex="-1"></h1>
+          <p class="course-subtitle" id="courseSubtitle"></p>
+          <p class="course-desc" id="courseDesc"></p>
+          <div class="course-summary-chips" id="courseSummaryChips"></div>
+        </header>
+
+        <div class="mode-tabs" id="courseTabs" role="tablist" aria-label="课程内容" hidden></div>
+
+        <div class="course-panel" id="practicePanel" role="tabpanel" aria-label="客观题刷题">
+          <section class="setup-card" aria-labelledby="scopeTitle">
+            <div class="setup-head">
+              <div>
+                <p class="section-kicker">客观题刷题</p>
+                <h2 id="scopeTitle">选择练习范围</h2>
+              </div>
+              <div class="type-summary" id="typeSummary" aria-label="题型分布"></div>
+            </div>
+            <div class="scope-grid" id="scopeGrid" role="radiogroup" aria-labelledby="scopeTitle"></div>
+            <div class="setup-footer">
+              <p class="setup-summary" id="startSummary"></p>
+              <button type="button" class="btn btn-primary btn-start" id="startBtn">
+                <span>开始刷题</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="course-panel" id="mistakePanel" role="tabpanel" aria-label="易错题" hidden>
+          <section class="subjective-board mistake-board" aria-labelledby="mistakeTitle">
+            <div class="subjective-head mistake-head">
+              <div>
+                <p class="section-kicker">易错题板块</p>
+                <h2 id="mistakeTitle">易错题本</h2>
+                <p class="subjective-note mistake-note">平时刷题、只刷错题或易错题练习中答错的题会自动收录；之后连续答对 2 次自动移出。每轮完整练习结束后按本轮结果更新。</p>
+              </div>
+              <div class="mistake-head-side">
+                <p class="subjective-count mistake-count" id="mistakeCount" aria-live="polite"></p>
+                <button type="button" class="btn btn-ghost btn-clear-filters" id="mistakeClearBtn" hidden>清空易错题</button>
+              </div>
+            </div>
+
+            <div class="mistake-toolbar" id="mistakeToolbar" hidden>
+              <p class="mistake-storage-note" id="mistakeStorageNote"></p>
+              <button type="button" class="btn btn-primary" id="startMistakeBtn">
+                <span class="btn-icon" aria-hidden="true">↻</span>
+                <span id="startMistakeLabel">开始练习易错题</span>
+              </button>
+            </div>
+
+            <div class="mistake-list" id="mistakeList"></div>
+
+            <div class="subjective-empty mistake-empty" id="mistakeEmpty" hidden>
+              <span class="mistake-empty-icon" aria-hidden="true">✓</span>
+              <strong>还没有易错题</strong>
+              <p>去「客观题刷题」开始一轮练习，答错的题目会自动收录到这里；之后连续答对 2 次会自动移出。</p>
+              <button type="button" class="btn btn-secondary" id="goObjectiveFromMistakesBtn">去刷客观题</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="course-panel" id="subjectivePanel" role="tabpanel" aria-label="主观题" hidden>
+          <section class="subjective-board" aria-labelledby="subjectiveTitle">
+            <div class="subjective-head">
+              <div>
+                <p class="section-kicker">主观题板块</p>
+                <h2 id="subjectiveTitle">题目与参考答案</h2>
+                <p class="subjective-note">名词解释与简答题单独陈列，不参与随机抽题和判分。下面直接展示题目与参考答案，可按章节、题型筛选或搜索关键词。</p>
+              </div>
+              <p class="subjective-count" id="subjectiveCount" aria-live="polite"></p>
+            </div>
+
+            <div class="subjective-filters">
+              <div class="filter-row">
+                <span class="filter-label">章节</span>
+                <div class="filter-chips" id="subjectiveChapterFilters" role="group" aria-label="按章节筛选"></div>
+              </div>
+              <div class="filter-row" id="subjectiveTypeRow">
+                <span class="filter-label">题型</span>
+                <div class="filter-chips" id="subjectiveTypeFilters" role="group" aria-label="按题型筛选"></div>
+              </div>
+              <div class="subjective-search-row">
+                <label class="search-field" for="subjectiveSearch">
+                  <span class="search-icon" aria-hidden="true">⌕</span>
+                  <input type="search" id="subjectiveSearch" placeholder="搜索题目或答案关键词…" aria-label="搜索主观题题目或答案" autocomplete="off">
+                </label>
+                <button type="button" class="btn btn-ghost btn-clear-filters" id="subjectiveClearBtn" hidden>清空筛选</button>
+              </div>
+            </div>
+
+            <div class="subjective-list" id="subjectiveList"></div>
+
+            <div class="subjective-empty" id="subjectiveEmpty" hidden>
+              <strong>没有找到匹配的主观题</strong>
+              <p>试试更换关键词，或者清空章节与题型筛选。</p>
+              <button type="button" class="btn btn-secondary" id="subjectiveEmptyClearBtn">清空筛选</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 答题页 -->
+      <section class="screen screen-quiz" id="screenQuiz" aria-label="答题" hidden>
+        <div class="quiz-progress">
+          <div class="quiz-topline">
+            <p class="quiz-step">第 <strong id="qNow">1</strong> / <span id="qTotal">78</span> 题</p>
+            <div class="score-strip" aria-label="本轮统计">
+              <span class="score-chip score-correct">✓ 答对 <strong id="scoreCorrect">0</strong></span>
+              <span class="score-chip score-wrong">✕ 答错 <strong id="scoreWrong">0</strong></span>
+            </div>
+          </div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="答题进度">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <div class="question-meta">
+            <span class="pill pill-course" id="qCourse"></span>
+            <span class="pill pill-section" id="qSection"></span>
+            <span class="pill pill-type" id="qType"></span>
+          </div>
+          <p class="question-topic" id="qTopic" hidden></p>
+          <h2 class="question-stem" id="questionStem" tabindex="-1"></h2>
+          <div class="question-figures" id="questionFigures" hidden></div>
+          <p class="question-hint" id="questionHint"></p>
+          <div class="options" id="options" role="group" aria-labelledby="questionStem"></div>
+          <div class="multi-bar" id="multiBar" hidden>
+            <span class="multi-status" id="multiStatus">已选 0 项</span>
+            <button type="button" class="btn btn-primary" id="confirmBtn" disabled>确认答案</button>
+          </div>
+        </article>
+
+        <div class="feedback-slot" id="feedbackSlot" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="quiz-footer">
+          <p class="key-hint" id="keyHint"></p>
+          <button type="button" class="btn btn-primary btn-next" id="nextBtn" hidden></button>
+        </div>
+      </section>
+
+      <!-- 结果页 -->
+      <section class="screen screen-result" id="screenResult" aria-labelledby="resultTitle" hidden>
+        <div class="result-card">
+          <div class="result-head">
+            <div class="score-ring" id="scoreRing" role="img" aria-label="正确率">
+              <div class="score-ring-inner">
+                <strong id="resultPct">0%</strong>
+                <span>正确率</span>
+              </div>
+            </div>
+            <div class="result-copy">
+              <p class="eyebrow"><span class="eyebrow-dot"></span>本轮完成</p>
+              <h1 id="resultTitle" tabindex="-1"></h1>
+              <p class="result-message" id="resultMessage"></p>
+              <p class="result-scope" id="resultScope"></p>
+            </div>
+          </div>
+
+          <div class="result-stats">
+            <div class="result-stat"><span>答对</span><strong id="resultCorrect">0</strong></div>
+            <div class="result-stat"><span>答错</span><strong id="resultWrong">0</strong></div>
+            <div class="result-stat"><span>总题数</span><strong id="resultTotal">0</strong></div>
+          </div>
+
+          <div class="result-mistakes" id="resultMistakes">
+            <div class="result-mistakes-copy">
+              <span class="result-mistakes-label">易错题变化</span>
+              <span class="result-mistakes-text" id="resultMistakesText"></span>
+            </div>
+            <button type="button" class="result-mistakes-link" id="resultMistakeBtn">查看易错题 <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="retryBtn">
+              <span class="btn-icon" aria-hidden="true">↻</span>
+              <span id="retryLabel">再来一轮 · 重新打乱</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="wrongOnlyBtn">
+              <span class="btn-icon" aria-hidden="true">✕</span>
+              <span id="wrongOnlyLabel">只刷本轮错题</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="backToCourseBtn">返回课程</button>
+          </div>
+        </div>
+
+        <section class="wrong-section" id="wrongSection" aria-label="本轮错题"></section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>题库来源：随堂测题目与答案汇总、管理信息系统作业题、数据挖掘与机器学习作业题 · 本页面仅在本机运行，不联网</p>
+    </footer>
+  </div>
+
+  <script src="questions.js" defer></script>
+  <script src="courses.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
