@@ -7,6 +7,7 @@
     tools/courses_extraction_report.txt —— 校验报告
 
 只依赖 Python 标准库，不修改源文档，也不依赖题库目录中已有的 parsed/_raw 文件。
+《数据挖掘与机器学习》客观题的补充解析来自 tools/dm_explanations.json，逐题校验题号、题干、答案一致后注入。
 
 用法：
     python -I -X utf8 tools/extract_courses.py
@@ -24,10 +25,11 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parent.parent
+TOOLS_DIR = Path(__file__).resolve().parent
+ROOT = TOOLS_DIR.parent
 ASSETS_DIR = ROOT / "assets"
 OUT_JS = ROOT / "courses.js"
-OUT_REPORT = Path(__file__).resolve().parent / "courses_extraction_report.txt"
+OUT_REPORT = TOOLS_DIR / "courses_extraction_report.txt"
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 NS = {"w": W[1:-1]}
@@ -67,6 +69,7 @@ COURSES = [
             "term": "term", "short": "short",
         },
         "chapter_count": 8,
+        "explanations": TOOLS_DIR / "dm_explanations.json",
     },
 ]
 
@@ -199,6 +202,51 @@ class CourseExtractor:
         self.asset_files: list[dict] = []
         self.helper_texts: list[str] = []
         self.front_matter: list[str] = []
+        self.explanation_count = 0
+
+    def apply_explanations(self, objective_questions: list[dict]) -> int:
+        """把补充解析逐题校验后注入客观题，返回注入的解析条数。"""
+        path = self.config.get("explanations")
+        if not path:
+            return 0
+        if not path.exists():
+            raise ExtractionError(f"{self.config['name']}：找不到补充解析文件：{path}")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ExtractionError(f"{self.config['name']}：无法读取补充解析文件：{path}（{exc}）") from exc
+        if not isinstance(data, dict):
+            raise ExtractionError(f"{self.config['name']}：补充解析文件应为以题号为键的对象：{path}")
+
+        question_ids = [q["id"] for q in objective_questions]
+        missing = [qid for qid in question_ids if qid not in data]
+        if missing:
+            raise ExtractionError(f"{self.config['name']}：补充解析缺少题号：{', '.join(missing)}")
+        extra = [qid for qid in data if qid not in set(question_ids)]
+        if extra:
+            raise ExtractionError(f"{self.config['name']}：补充解析包含多余题号：{', '.join(extra)}")
+
+        injected = 0
+        for question in objective_questions:
+            qid = question["id"]
+            entry = data[qid]
+            if not isinstance(entry, dict):
+                raise ExtractionError(f"{self.config['name']}：补充解析 {qid} 格式错误")
+            if entry.get("stem") != question["stem"]:
+                raise ExtractionError(f"{self.config['name']}：补充解析 {qid} 题干与原题库不一致")
+            expected_answer = "".join(question["answer"])
+            if entry.get("answer") != expected_answer:
+                raise ExtractionError(
+                    f"{self.config['name']}：补充解析 {qid} 答案与原题库不一致："
+                    f"{entry.get('answer')!r} != {expected_answer!r}"
+                )
+            explanation = entry.get("explanation")
+            if not isinstance(explanation, str) or not explanation.strip():
+                raise ExtractionError(f"{self.config['name']}：补充解析 {qid} 的 explanation 为空")
+            question["explanation"] = explanation.strip()
+            question["explanationAdjusted"] = False
+            injected += 1
+        return injected
 
     def read_media(self, rid: str) -> tuple[str, bytes]:
         if rid in self.media_cache:
@@ -563,6 +611,8 @@ class CourseExtractor:
                     }
                 )
 
+        self.explanation_count = self.apply_explanations(objective_questions)
+
         # 按题头声明的题量校验
         declared_by_kind: dict[str, int] = {}
         for head in declared_heads:
@@ -684,6 +734,10 @@ class CourseExtractor:
                 }
                 for chapter in found_chapters
             ],
+            "explanations": self.explanation_count,
+            "explanationsSource": (
+                Path(self.config["explanations"]).name if self.config.get("explanations") else None
+            ),
             "assets": list(self.asset_files),
             "tables": [
                 {
@@ -707,6 +761,7 @@ def write_outputs(courses: list[dict], stats_by_id: dict[str, dict]) -> None:
         "/*\n"
         " * 新课程题库数据 —— 由 tools/extract_courses.py 自动生成，请勿手动编辑。\n"
         " * 包含《管理信息系统》《数据挖掘与机器学习》客观题与主观题。\n"
+        " * 《数据挖掘与机器学习》客观题解析为站点补充解析（tools/dm_explanations.json）。\n"
         " * 重新生成：python -I -X utf8 tools/extract_courses.py\n"
         " */\n"
     )
@@ -750,7 +805,13 @@ def write_outputs(courses: list[dict], stats_by_id: dict[str, dict]) -> None:
                 if item["count"]:
                     breakdown = "、".join(f"{k} {v}" for k, v in item["types"].items())
                     lines.append(f"  - {item['chapter']}：{item['count']} 道（{breakdown}）")
-        lines.append("解析说明：原作业未提供答案解析；所有客观题 explanation 均为空字符串，不编造解析。")
+        if stats["explanations"]:
+            lines.append(
+                f"解析说明：原作业未提供答案解析；本课程 {stats['explanations']} 道客观题采用站点补充解析"
+                f"（tools/{stats['explanationsSource']}，本站整理编写，非原文档内容），主观题不含解析。"
+            )
+        else:
+            lines.append("解析说明：原作业未提供答案解析；所有客观题 explanation 均为空字符串，不编造解析。")
         lines.append(f"图片素材（{len(stats['assets'])} 张）：")
         if stats["assets"]:
             for asset in stats["assets"]:
@@ -775,6 +836,8 @@ def write_outputs(courses: list[dict], stats_by_id: dict[str, dict]) -> None:
     lines.append("校验结论：通过。")
     lines.append("已校验：题头声明题量与实际解析一致；答案字母均在选项中；选项字母连续无重复；")
     lines.append("        主观题答案非空；图片文件已导出且尺寸有效；题干/答案中的表格已保留。")
+    if any(stats["explanations"] for stats in stats_by_id.values()):
+        lines.append("        站点补充解析的题号覆盖完整，且题干、答案与原题库逐题一致。")
     OUT_REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -800,6 +863,7 @@ def main() -> int:
         print(
             f"{course['name']}：客观题 {objective['total']} 道，"
             f"主观题 {subjective['total'] if subjective else 0} 道，"
+            f"补充解析 {stats_by_id[course['id']]['explanations']} 条，"
             f"图片 {len(stats_by_id[course['id']]['assets'])} 张，"
             f"表格 {len(stats_by_id[course['id']]['tables'])} 个"
         )

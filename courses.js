@@ -1,6 +1,7 @@
 /*
  * 新课程题库数据 —— 由 tools/extract_courses.py 自动生成，请勿手动编辑。
  * 包含《管理信息系统》《数据挖掘与机器学习》客观题与主观题。
+ * 《数据挖掘与机器学习》客观题解析为站点补充解析（tools/dm_explanations.json）。
  * 重新生成：python -I -X utf8 tools/extract_courses.py
  */
 window.QUIZ_COURSES = [
@@ -12900,7 +12901,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据理解阶段包括描述数据、探索数据和检验数据质量；格式化数据属于数据准备阶段，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -12930,7 +12931,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "数据挖掘旨在从大量数据中提取有效的、新颖的、潜在有用的可理解模式；存储、可视化、加密都不是其主要目标，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -12960,7 +12961,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "大数据具有数据量大、形式多样、速度快、价值密度低的特点，价值密度高不是大数据的特征，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -12990,7 +12991,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "分类使用带类别标签的数据训练模型，属于有监督学习；聚类在没有标签的数据上按相似性分组，属于无监督学习，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13020,7 +13021,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "图像分类利用带标签的图像训练模型，是典型的监督学习应用；聚类、主成分分析和关联规则挖掘都不需要类别标签，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13050,7 +13051,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "四项均正确：文档内键唯一，文档数据库按“键值对—文档—集合—数据库”组织，集合结构灵活，并支持使用值进行查询，故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -13080,7 +13081,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "数据仓库面向主题组织，一个主题常需整合多个操作型系统的数据；其“随时间变化”指保存历史并定期追加，不是随意删除修改，且多个事实表可以共享维表，故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13110,7 +13111,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "Cassandra 属于列族（宽列）数据库，以列族形式存储海量数据并支持横向扩展，不是文档、键值或图数据库，故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -13140,7 +13141,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "最小最大规范化公式为 (x−min)/(max−min)，代入得 (1245−285)/(3255−285)=960/2970≈0.3232，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13170,7 +13171,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "主成分分析通过线性变换把高维数据映射到少数主成分上，在保留主要方差信息的同时实现降维，主要用于解决数据高维问题，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13200,7 +13201,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "将 16 个数据从小到大排列后按每箱 4 个等深划分，3.5 排在第 12 位，落在第三箱（第 9～12 位），故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13230,7 +13231,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "独热编码为每个类别各设一个 0/1 特征，n 个不同类别通常会产生 n 个特征，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13260,7 +13261,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "规则 {a,c}→{f} 的置信度等于 support({a,c,f})/support({a,c})=4/8=1/2，故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13290,7 +13291,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "自连接并剪枝后，只有 {麦片,酸奶,西瓜,柚子} 的四个三项子集都是频繁项集，其余候选均被剪掉，因此候选四项集只有 1 个，故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13320,7 +13321,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "强关联规则必须同时满足最小支持度阈值和最小置信度阈值；只满足其中之一不能称为强关联规则，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13350,7 +13351,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "均匀硬币正反面概率各为 1/2，熵 H=−(1/2·log₂1/2 + 1/2·log₂1/2)=1 比特，故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13380,7 +13381,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "决策树由根节点、内部节点、分支和叶子节点构成，不包含“外部节点”这一组成部分，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13410,7 +13411,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "C5.0 集成了 MDLP 连续属性离散化、悲观剪枝和缺失值处理，并使用信息增益率降低对多取值属性的偏好，所以 (4) 错误，选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13440,7 +13441,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "ID3 使用信息增益选择分裂属性，而信息增益会偏向取值数目较多的属性，不是较少；A、B、C 的描述均正确，故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -13470,7 +13471,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "只有 (2) 正确：训练集误差称为经验误差，测试集误差称为泛化误差；准确率高也不一定分类性能好，例如类别不平衡时还需参考其他指标，故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13500,7 +13501,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "Bagging 通过有放回的自助采样（Bootstrap）为每个基学习器生成训练子集；随机特征选择是随机森林的额外机制，故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -13530,7 +13531,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "Boosting 根据基学习器的表现赋予不同权重，通过加权投票/加权结合完成集成；Bagging 通常等权投票，集成学习也可用于回归且允许异构基学习器，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13560,7 +13561,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "Boosting 会提高被错分样本的权重、降低被正确分类样本的权重，使后续学习器更关注难分样本，因此连续正确分类的样本权重会逐渐减小，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13590,7 +13591,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "GBDT 每轮训练新的弱学习器去拟合当前模型的残差（负梯度），逐步提升模型性能；AdaBoost 通过调整样本权重训练，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13620,7 +13621,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "Bagging 并行训练多个基学习器并平均或投票，主要降低模型方差、抑制过拟合；降低偏差主要是 Boosting 的作用，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13650,7 +13651,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "贝叶斯信念网络由表示变量及依赖关系的有向无环图和描述条件概率分布的条件概率表组成，故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -13680,7 +13681,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "朴素贝叶斯以贝叶斯定理为基础，是在属性条件独立假设下进行概率分类的有监督算法：A 错在“相关假设”，C 错在“无监督”，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13710,7 +13711,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "TAN 用树结构描述输入属性之间的依赖，允许输入变量间存在相关性；类变量与所有属性相连，每个属性除类变量外最多只有一个属性父节点，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13740,7 +13741,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "TAN 以条件互信息为边权构造最大权重生成树，用来确定输入属性之间的依赖结构，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13770,7 +13771,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "前馈神经网络中信号单向从输入层经隐藏层传到输出层，每层只接收前一层的输出，不存在反馈连接，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13800,7 +13801,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "隐藏层神经元个数是需人工设定的超参数；同一层节点共同提取特征并非必须相互独立；误差反向传播只是训练算法，不使前馈网络变成反馈网络，因此 A、B、C 都不对，选 D。",
           "explanationAdjusted": false
         },
         {
@@ -13830,7 +13831,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "η 是学习率，控制每次权重更新的步长，一般取 0～1 之间的小值；过大会振荡甚至发散，过小收敛慢，且梯度下降应沿负梯度方向调整，故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -13860,7 +13861,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "误差反向传播算法把输出误差逐层反传，利用链式法则计算梯度，用于更新网络权重和偏置，故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -13890,7 +13891,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "净输入 z=0.6×0.25+0.5×0.6+0.2×0.15+0.1=0.58，经 Sigmoid 激活后输出 1/(1+e^(-0.58))≈0.6411，故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -13912,7 +13913,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。Fayyad 过程模型从数据出发、以知识发现结束；从商业理解开始的模型是 CRISP-DM。",
           "explanationAdjusted": false
         },
         {
@@ -13934,7 +13935,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。监督学习利用带标签样本学习输入到输出的映射，无监督学习只使用无标签数据发现结构。",
           "explanationAdjusted": false
         },
         {
@@ -13956,7 +13957,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。数据挖掘侧重从数据中发现有用模式与知识，机器学习侧重构建具有泛化能力的学习模型，二者目标有交集但并不完全相同。",
           "explanationAdjusted": false
         },
         {
@@ -13978,7 +13979,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。CRISP-DM 各阶段之间可以循环和回溯，并非线性地严格按顺序执行一次。",
           "explanationAdjusted": false
         },
         {
@@ -14000,7 +14001,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。与预言模型系统集成并支持半结构化数据和 Web 数据是更高级（第三代）数据挖掘系统的特征，不是第二代。",
           "explanationAdjusted": false
         },
         {
@@ -14022,7 +14023,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。键值数据库的键可以包含有业务含义的信息并用于查询，只是数据访问主要依靠键定位值。",
           "explanationAdjusted": false
         },
         {
@@ -14044,7 +14045,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。列族数据库按列族存储，列无须预先定义，可以根据需要随时增加。",
           "explanationAdjusted": false
         },
         {
@@ -14066,7 +14067,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。技术元数据主要面向数据仓库的开发和管理人员；服务于最终用户的是业务元数据。",
           "explanationAdjusted": false
         },
         {
@@ -14088,7 +14089,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。粒度越细（级别越低）数据越详细；经过汇总后数据越综合，粒度级别越高。",
           "explanationAdjusted": false
         },
         {
@@ -14110,7 +14111,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。图数据库中的标签用于对节点分组，但一个节点可以拥有多个标签，不是只能有一个。",
           "explanationAdjusted": false
         },
         {
@@ -14132,7 +14133,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。欠采样通过减少多数类样本数量来平衡数据；增加少数类样本数量的是过采样。",
           "explanationAdjusted": false
         },
         {
@@ -14154,7 +14155,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。等深分箱要求每个箱内的样本数量大致相同；各箱区间范围相同是等宽分箱法的特点。",
           "explanationAdjusted": false
         },
         {
@@ -14176,7 +14177,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。异常值可能是测量错误，也可能是真实的极端情况，应先分析原因，再决定删除、修正或保留。",
           "explanationAdjusted": false
         },
         {
@@ -14198,7 +14199,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。聚集对数据进行汇总，用更综合的统计值代替原始细节数据，能够减少数据量并实现数值归约。",
           "explanationAdjusted": false
         },
         {
@@ -14220,7 +14221,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。频繁项集的所有非空子集也一定是频繁项集，这来自支持度的反单调性（先验性质）。",
           "explanationAdjusted": false
         },
         {
@@ -14242,7 +14243,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。频繁项集只需满足最小支持度阈值；最小置信度阈值用于筛选关联规则，两者不能混为一谈。",
           "explanationAdjusted": false
         },
         {
@@ -14264,7 +14265,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。项集的支持度不小于其超集的支持度；非频繁项集的超集支持度更低，也一定不是频繁项集。",
           "explanationAdjusted": false
         },
         {
@@ -14286,7 +14287,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。置信度为 100% 表示所有包含前项的记录都包含后项，即前项出现时后项必然同时出现（不要求反方向成立）。",
           "explanationAdjusted": false
         },
         {
@@ -14308,7 +14309,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。信息量 I=−log₂(p)，事件发生的概率越大，包含的信息量越小；必然事件的信息量为 0。",
           "explanationAdjusted": false
         },
         {
@@ -14330,7 +14331,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。C5.0（C4.5）的悲观剪枝使用节点错误率置信区间的上限代替点估计，而不是下限。",
           "explanationAdjusted": false
         },
         {
@@ -14352,7 +14353,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。基尼指数越大表示类别分布越不纯，CART 分类树以基尼指数最小作为划分准则。",
           "explanationAdjusted": false
         },
         {
@@ -14374,7 +14375,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。训练集表现好而测试集表现明显变差，说明模型泛化能力差，通常属于过拟合；欠拟合在训练集上表现也差。",
           "explanationAdjusted": false
         },
         {
@@ -14396,7 +14397,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。预测结果与真实值差异的期望描述的是偏差；方差衡量不同训练集上预测结果的波动，反映模型稳定性。",
           "explanationAdjusted": false
         },
         {
@@ -14418,7 +14419,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。Bagging 在分类任务中对各基分类器的预测结果采用多数投票法得到最终输出。",
           "explanationAdjusted": false
         },
         {
@@ -14440,7 +14441,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。Stacking 通过训练一个元学习器，把多个基学习器的预测结果组合起来，得到最终预测。",
           "explanationAdjusted": false
         },
         {
@@ -14462,7 +14463,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。随机森林中的每棵决策树基于自助采样和随机特征子集独立并行训练，树与树之间没有依赖关系。",
           "explanationAdjusted": false
         },
         {
@@ -14484,7 +14485,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。AdaBoost 和 GBDT 都属于 Boosting 集成方法；Bagging 的代表是随机森林。",
           "explanationAdjusted": false
         },
         {
@@ -14506,7 +14507,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。朴素贝叶斯依赖属性条件独立假设，该假设现实中往往不成立，因此它不是精确的分类算法。",
           "explanationAdjusted": false
         },
         {
@@ -14528,7 +14529,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。贝叶斯信念网络用节点表示随机变量，用有向边表示变量之间的依赖关系。",
           "explanationAdjusted": false
         },
         {
@@ -14550,7 +14551,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。贝叶斯网络是有向无环图模型；无向图模型是马尔可夫随机场等，不是贝叶斯网络。",
           "explanationAdjusted": false
         },
         {
@@ -14572,7 +14573,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。条件概率表描述每个节点在其直接父节点取值组合下的条件概率分布，把节点与直接父节点关联起来。",
           "explanationAdjusted": false
         },
         {
@@ -14594,7 +14595,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。TAN 用树结构放宽了朴素贝叶斯的属性条件独立假设，允许输入属性之间存在依赖关系。",
           "explanationAdjusted": false
         },
         {
@@ -14616,7 +14617,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。BP 网络通常指采用误差反向传播训练的前馈神经网络，工作信号前向传递，网络结构没有反馈连接。",
           "explanationAdjusted": false
         },
         {
@@ -14638,7 +14639,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。前馈神经网络在正向传播时只计算各层输出和误差，连接权值保持不变；权值更新发生在误差反向传播阶段。",
           "explanationAdjusted": false
         },
         {
@@ -14660,7 +14661,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。池化层对卷积层输出的特征图进行下采样和统计，进一步压缩特征、保留主要信息，相当于又一次特征提取。",
           "explanationAdjusted": false
         },
         {
@@ -14682,7 +14683,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "√"
           ],
-          "explanation": "",
+          "explanation": "正确。ReLU 在正区间的导数为 1，可以缓解 Sigmoid 等激活函数在深层网络中造成的梯度消失问题。",
           "explanationAdjusted": false
         },
         {
@@ -14704,7 +14705,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "×"
           ],
-          "explanation": "",
+          "explanation": "错误。CNN 的卷积层和池化层负责特征提取，全连接层通常位于末端，主要用于把特征映射到分类或回归输出。",
           "explanationAdjusted": false
         }
       ]
