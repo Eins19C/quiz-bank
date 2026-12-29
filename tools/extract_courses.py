@@ -7,7 +7,7 @@
     tools/courses_extraction_report.txt —— 校验报告
 
 只依赖 Python 标准库，不修改源文档，也不依赖题库目录中已有的 parsed/_raw 文件。
-《数据挖掘与机器学习》客观题的补充解析来自 tools/dm_explanations.json，逐题校验题号、题干、答案一致后注入。
+两门课程客观题的补充解析分别来自 tools/mis_explanations.json 与 tools/dm_explanations.json，逐题校验题号、题干、答案一致后注入。
 
 用法：
     python -I -X utf8 tools/extract_courses.py
@@ -53,6 +53,7 @@ COURSES = [
             "term": "term", "short": "short",
         },
         "chapter_count": 10,
+        "explanations": TOOLS_DIR / "mis_explanations.json",
     },
     {
         "id": "dm",
@@ -761,7 +762,7 @@ def write_outputs(courses: list[dict], stats_by_id: dict[str, dict]) -> None:
         "/*\n"
         " * 新课程题库数据 —— 由 tools/extract_courses.py 自动生成，请勿手动编辑。\n"
         " * 包含《管理信息系统》《数据挖掘与机器学习》客观题与主观题。\n"
-        " * 《数据挖掘与机器学习》客观题解析为站点补充解析（tools/dm_explanations.json）。\n"
+        " * 两门课程客观题的解析为站点补充解析（tools/mis_explanations.json、tools/dm_explanations.json）。\n"
         " * 重新生成：python -I -X utf8 tools/extract_courses.py\n"
         " */\n"
     )

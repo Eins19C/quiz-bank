@@ -100,6 +100,7 @@
     courseId: null,
     courseTab: 'objective',
     selectedScopeByCourse: {},
+    selectedCountByCourse: {},
     subjectiveFilters: {},
     subjectiveCache: {},
     mistakeBook: {},
@@ -132,6 +133,9 @@
     subjectivePanel: $('subjectivePanel'),
     typeSummary: $('typeSummary'),
     scopeGrid: $('scopeGrid'),
+    questionCount: $('questionCount'),
+    questionCountAll: $('questionCountAll'),
+    questionCountHint: $('questionCountHint'),
     startSummary: $('startSummary'),
     startBtn: $('startBtn'),
 
@@ -682,6 +686,127 @@
 
   /* ---------- 客观题练习范围 ---------- */
 
+  function getScopeInfo(course) {
+    const allQuestions = course.objective.questions || [];
+    const sections = course.objective.sections || [];
+    let selected = state.selectedScopeByCourse[course.id] || 'all';
+    if (selected !== 'all' && !sections.some((section) => section.name === selected)) {
+      selected = 'all';
+    }
+    const pool = selected === 'all'
+      ? allQuestions.slice()
+      : allQuestions.filter((question) => question.section === selected);
+    return {
+      value: selected,
+      name: selected === 'all' ? '全部题目' : selected,
+      pool,
+      total: pool.length,
+    };
+  }
+
+  function countSettingFor(course) {
+    const setting = state.selectedCountByCourse[course.id];
+    if (setting && setting.mode === 'fixed' && Number.isInteger(setting.value) && setting.value >= 1) {
+      return setting;
+    }
+    return { mode: 'all' };
+  }
+
+  function syncCountSettingToScope(course, scopeInfo) {
+    const setting = countSettingFor(course);
+    if (setting.mode === 'all') {
+      state.selectedCountByCourse[course.id] = { mode: 'all' };
+    } else if (setting.value > scopeInfo.total) {
+      state.selectedCountByCourse[course.id] = { mode: 'fixed', value: scopeInfo.total };
+    }
+  }
+
+  function getEffectiveCount(course, scopeInfo) {
+    if (!scopeInfo.total) return 0;
+    const setting = countSettingFor(course);
+    if (setting.mode === 'all') return scopeInfo.total;
+    return Math.min(setting.value, scopeInfo.total);
+  }
+
+  function parseCountInput(raw) {
+    const text = String(raw === undefined || raw === null ? '' : raw).trim();
+    if (text === '') return { valid: true, mode: 'all' };
+    if (!/^\d+$/.test(text)) return { valid: false };
+    const value = Number(text);
+    if (!Number.isSafeInteger(value) || value < 1) return { valid: false };
+    return { valid: true, mode: 'fixed', value };
+  }
+
+  function setCountHint(text, isError) {
+    dom.questionCountHint.textContent = text;
+    dom.questionCountHint.classList.toggle('is-error', Boolean(isError));
+  }
+
+  function defaultCountHint(scopeInfo) {
+    return `当前范围共 ${scopeInfo.total} 题；可输入 1–${scopeInfo.total} 的整数，留空或点“全部”抽取全部题目`;
+  }
+
+  function renderCountControl(course, scopeInfo) {
+    const setting = countSettingFor(course);
+    const effective = getEffectiveCount(course, scopeInfo);
+    dom.questionCount.max = String(scopeInfo.total);
+    dom.questionCount.value = setting.mode === 'fixed' ? String(effective) : '';
+    dom.questionCount.classList.remove('is-invalid');
+    dom.questionCount.removeAttribute('aria-invalid');
+    dom.questionCountAll.setAttribute('aria-pressed', setting.mode === 'all' ? 'true' : 'false');
+    dom.startBtn.disabled = false;
+    setCountHint(defaultCountHint(scopeInfo), false);
+  }
+
+  function handleQuestionCountInput() {
+    const course = currentCourse();
+    if (!course || state.screen !== 'course' || state.courseTab !== 'objective') return;
+    const scopeInfo = getScopeInfo(course);
+    const parsed = parseCountInput(dom.questionCount.value);
+    if (!parsed.valid) {
+      dom.questionCount.classList.add('is-invalid');
+      dom.questionCount.setAttribute('aria-invalid', 'true');
+      dom.questionCountAll.setAttribute('aria-pressed', 'false');
+      dom.startBtn.disabled = true;
+      setCountHint(`请输入 1–${scopeInfo.total} 的整数，或留空抽取全部题目`, true);
+      return;
+    }
+    dom.questionCount.classList.remove('is-invalid');
+    dom.questionCount.removeAttribute('aria-invalid');
+    dom.startBtn.disabled = false;
+    if (parsed.mode === 'all') {
+      state.selectedCountByCourse[course.id] = { mode: 'all' };
+      dom.questionCountAll.setAttribute('aria-pressed', 'true');
+    } else {
+      const value = Math.min(parsed.value, scopeInfo.total);
+      state.selectedCountByCourse[course.id] = { mode: 'fixed', value };
+      if (parsed.value > scopeInfo.total) {
+        dom.questionCount.value = String(value);
+      }
+      dom.questionCountAll.setAttribute('aria-pressed', 'false');
+    }
+    setCountHint(defaultCountHint(scopeInfo), false);
+    updateStartSummary(course);
+  }
+
+  function restoreQuestionCountControl() {
+    const course = currentCourse();
+    if (!course || state.screen !== 'course' || state.courseTab !== 'objective') return;
+    const scopeInfo = getScopeInfo(course);
+    syncCountSettingToScope(course, scopeInfo);
+    renderCountControl(course, scopeInfo);
+    updateStartSummary(course);
+  }
+
+  function handleQuestionCountAll() {
+    const course = currentCourse();
+    if (!course || state.screen !== 'course' || state.courseTab !== 'objective') return;
+    state.selectedCountByCourse[course.id] = { mode: 'all' };
+    const scopeInfo = getScopeInfo(course);
+    renderCountControl(course, scopeInfo);
+    updateStartSummary(course);
+  }
+
   function renderObjectiveSetup(course) {
     clear(dom.typeSummary);
     courseTypeOrder(course).forEach((type) => {
@@ -693,12 +818,13 @@
       dom.typeSummary.append(chip);
     });
 
+    const allQuestions = course.objective.questions || [];
     const options = [
-      { value: 'all', name: '全部题目', count: course.objective.total },
+      { value: 'all', name: '全部题目', count: allQuestions.length },
       ...(course.objective.sections || []).map((section) => ({
         value: section.name,
         name: section.name,
-        count: section.count,
+        count: allQuestions.filter((question) => question.section === section.name).length,
       })),
     ];
 
@@ -725,39 +851,59 @@
       input.addEventListener('change', () => {
         if (input.checked) {
           state.selectedScopeByCourse[course.id] = option.value;
+          const scopeInfo = getScopeInfo(course);
+          syncCountSettingToScope(course, scopeInfo);
+          renderCountControl(course, scopeInfo);
           updateStartSummary(course);
         }
       });
       dom.scopeGrid.append(label);
     });
 
+    const scopeInfo = getScopeInfo(course);
+    syncCountSettingToScope(course, scopeInfo);
+    renderCountControl(course, scopeInfo);
     updateStartSummary(course);
   }
 
   function updateStartSummary(course) {
-    const selected = state.selectedScopeByCourse[course.id] || 'all';
-    const option = selected === 'all'
-      ? { count: course.objective.total }
-      : (course.objective.sections || []).find((section) => section.name === selected) || { count: course.objective.total };
-    dom.startSummary.textContent = `本轮共 ${option.count} 题 · 题目顺序将随机打乱`;
+    const scopeInfo = getScopeInfo(course);
+    const count = getEffectiveCount(course, scopeInfo);
+    if (count >= scopeInfo.total) {
+      dom.startSummary.textContent = `本轮共 ${scopeInfo.total} 题 · 题目顺序将随机打乱`;
+    } else {
+      dom.startSummary.textContent = `本轮从 ${scopeInfo.total} 题中随机抽取 ${count} 题 · 题目顺序将随机打乱`;
+    }
   }
 
   function startFromCourse() {
     const course = currentCourse();
     if (!course) return;
-    const selected = state.selectedScopeByCourse[course.id] || 'all';
-    const pool = selected === 'all'
-      ? course.objective.questions.slice()
-      : course.objective.questions.filter((question) => question.section === selected);
-    if (!pool.length) return;
+    const scopeInfo = getScopeInfo(course);
+    if (!scopeInfo.pool.length) return;
+    const parsed = parseCountInput(dom.questionCount.value);
+    if (!parsed.valid) {
+      handleQuestionCountInput();
+      return;
+    }
+    if (parsed.mode === 'all') {
+      state.selectedCountByCourse[course.id] = { mode: 'all' };
+    } else {
+      state.selectedCountByCourse[course.id] = {
+        mode: 'fixed',
+        value: Math.min(parsed.value, scopeInfo.total),
+      };
+    }
+    const count = getEffectiveCount(course, scopeInfo);
+    const drawCount = count < scopeInfo.total ? count : null;
     startSession(
-      pool,
+      scopeInfo.pool,
       {
         course,
-        scopeValue: selected,
-        scopeName: selected === 'all' ? '全部题目' : selected,
+        scopeValue: scopeInfo.value,
+        scopeName: scopeInfo.name,
       },
-      { sourceTab: 'objective' }
+      { sourceTab: 'objective', drawCount }
     );
   }
 
@@ -1112,11 +1258,17 @@
   /* ---------- 会话控制 ---------- */
 
   function startSession(pool, context, options = {}) {
+    const requested = Number.isInteger(options.drawCount) ? options.drawCount : null;
+    const drawCount = requested !== null ? Math.min(Math.max(requested, 1), pool.length) : pool.length;
     const shuffled = shuffleList(pool, state.lastOrder);
-    state.lastOrder = shuffled.map((question) => question.id);
+    const selected = drawCount < shuffled.length ? shuffled.slice(0, drawCount) : shuffled;
+    state.lastOrder = selected.map((question) => question.id);
     state.session = {
-      questions: shuffled,
+      questions: selected,
       basePool: pool.slice(),
+      drawCount: selected.length,
+      scopeTotal: pool.length,
+      isSampled: selected.length < pool.length,
       courseId: context.course.id,
       courseName: context.course.name,
       scopeValue: context.scopeValue,
@@ -1570,7 +1722,11 @@
     } else {
       scopeLabel = `${session.courseName} · ${session.scopeName}`;
     }
-    dom.resultScope.textContent = `练习范围：${scopeLabel} · 共 ${total} 题`;
+    if (session.isSampled && !session.isWrongDrill && !session.isMistakeDrill) {
+      dom.resultScope.textContent = `练习范围：${scopeLabel} · 随机抽取 ${total} 题（范围共 ${session.scopeTotal} 题）`;
+    } else {
+      dom.resultScope.textContent = `练习范围：${scopeLabel} · 共 ${total} 题`;
+    }
     dom.resultCorrect.textContent = String(correct);
     dom.resultWrong.textContent = String(wrong);
     dom.resultTotal.textContent = String(total);
@@ -1580,7 +1736,9 @@
       ? `再练这 ${total} 题 · 重新打乱`
       : session.isMistakeDrill
         ? `再练这 ${total} 道易错题 · 重新打乱`
-        : '再来一轮 · 重新打乱';
+        : session.isSampled
+          ? '再来一轮 · 重新抽取'
+          : '再来一轮 · 重新打乱';
     dom.wrongOnlyBtn.disabled = wrong === 0;
     dom.wrongOnlyLabel.textContent = wrong === 0 ? '本轮没有错题' : `只刷本轮错题（${wrong} 题）`;
 
@@ -1726,6 +1884,7 @@
         isWrongDrill: session.isWrongDrill,
         isMistakeDrill: session.isMistakeDrill,
         sourceTab: session.sourceTab || 'objective',
+        drawCount: session.isSampled ? session.drawCount : null,
       }
     );
   }
@@ -1817,6 +1976,9 @@
 
   function bindEvents() {
     dom.startBtn.addEventListener('click', startFromCourse);
+    dom.questionCount.addEventListener('input', handleQuestionCountInput);
+    dom.questionCount.addEventListener('blur', restoreQuestionCountControl);
+    dom.questionCountAll.addEventListener('click', handleQuestionCountAll);
     dom.confirmBtn.addEventListener('click', () => {
       const session = state.session;
       if (!session || session.answered) return;

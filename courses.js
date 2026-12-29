@@ -1,7 +1,7 @@
 /*
  * 新课程题库数据 —— 由 tools/extract_courses.py 自动生成，请勿手动编辑。
  * 包含《管理信息系统》《数据挖掘与机器学习》客观题与主观题。
- * 《数据挖掘与机器学习》客观题解析为站点补充解析（tools/dm_explanations.json）。
+ * 两门课程客观题的解析为站点补充解析（tools/mis_explanations.json、tools/dm_explanations.json）。
  * 重新生成：python -I -X utf8 tools/extract_courses.py
  */
 window.QUIZ_COURSES = [
@@ -138,7 +138,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "按管理层次和重要程度，管理信息可分为战略信息、战术信息和作业信息。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -168,7 +168,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "信息是经过加工、对管理活动有意义的内容，是形成知识的基础；B 颠倒了数据与信息的关系，D 错在“完全性”。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -198,7 +198,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "战略信息系统面向企业高层战略决策，更关注外部环境和长期竞争信息，而不只是处理内部或外部信息。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -228,7 +228,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "近年来企业信息系统呈现规模扩大、功能局部细化、面向社会协同等综合发展趋势，A 概括最全面。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -258,7 +258,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统的应用会推动组织结构改变、提升企业竞争能力并提高中层管理者参与管理的程度，A、B、C 均正确。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -288,7 +288,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "组织中的信息流伴随物流、资金流和事务流，贯穿并调节、控制各项管理活动。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -318,7 +318,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "信息系统促使企业组织结构扁平化，减少中间层次并加强上下及横向沟通；A 所称“强化部门级管理力量”不符合这一变化。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -348,7 +348,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据驱动型决策强调信息系统实时提供数据支持和知识挖掘，管理者的直觉与经验不再是主要依据，B 描述不正确。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -378,7 +378,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统不是单纯的数据处理或计算机应用系统，而是对信息进行管理的人和计算机相结合的系统。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -408,7 +408,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "信息资源被视为战略资源，主要在于其资源转化性质对社会可持续发展具有重要战略意义；无穷尽、易复制、易传递不足以成为核心理由。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -438,7 +438,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "云计算为企业提供依靠外部资源进行数据管理和数据分析的服务模式，这是其带来的主要便利。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -468,7 +468,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "管理信息是经过加工、能够反映和控制管理活动的数据。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -498,7 +498,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "价值密度低是指海量大数据中有价值信息的比例较小，需要从大量数据中挖掘价值。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -528,7 +528,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "信息管理的发展方向是从数据管理、信息管理走向知识管理，强调知识的获取、共享与创新。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -558,7 +558,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据本身只是客观记录，经过解释并赋予意义后才成为信息。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -588,7 +588,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "受认识和获取条件限制，关于客观事实的信息不可能全部得到，决策只能依据有限信息进行。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -618,7 +618,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "作业信息系统主要由业务处理系统、过程控制系统和办公自动化系统组成。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -648,7 +648,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息量的大小由消除不确定性的程度决定，消除的不确定性越多，信息量越大。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -678,7 +678,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息与物质、能量一样，是一种重要的资源。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -708,7 +708,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "计算机输入的是数据，处理后输出的仍是数据形式的结果，需要经过解释才成为信息。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -738,7 +738,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息是对客观事物特征的反映，可以通信，并能对客观世界产生影响；“记录客观事物的、可鉴别的符号”是数据的特征，描述不准确。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -768,7 +768,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "信息的性质主要包括事实性、时效性、不完备性、等级性、变换性和价值性。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -798,7 +798,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "大数据的特征通常概括为体量大、多样性、价值密度低、变化速率高，即 4V 特征。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -828,7 +828,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "按不同级别管理者的需要，管理信息通常分为战略级、策略级和作业级三级。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -858,7 +858,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "使用管理信息系统后，中层管理人员可从繁琐事务中解脱，集中精力从事分析与决策工作。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -888,7 +888,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "战略管理层决策面向长远和外部环境，所需信息精度低、使用频率低、主要来自外部。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -918,7 +918,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "管理控制层主要面向战术性决策，属于中期计划范围。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -948,7 +948,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统的结构是指系统的组成以及各组成部分之间的相互关系。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -978,7 +978,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统由人和计算机等共同构成，是一个人机系统。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1008,7 +1008,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "运行控制层处理日常、重复、规则明确的问题，其决策大多属于结构化决策。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1038,7 +1038,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "战略管理层面临长远、外部且不确定性高的问题，其决策大多属于非结构化决策。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1068,7 +1068,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统的功能子系统可分为业务处理、运行控制、管理控制和战略管理等主要信息处理部分。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1098,7 +1098,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "组织规模是管理信息系统环境中最重要的因素之一，决定着系统应用的目标和规模。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1128,7 +1128,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "管理层次越高，信息越综合，所需的信息处理量和信息量越小。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1158,7 +1158,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "开发管理信息系统的最大难点在于系统需求难以准确获得，需求不明确会导致后续开发偏离目标。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1188,7 +1188,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "金字塔型管理信息系统结构的底部是作业层，主要进行处理和结构化决策。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1218,7 +1218,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "高层管理决策多涉及长远和不确定因素，结构化程度低于基层管理决策。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1248,7 +1248,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "纵向综合是把不同层次的管理业务按职能综合起来，实现上下层信息的综合处理。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1278,7 +1278,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "评价管理信息系统的好坏，主要看它是否适合组织的目标和管理需要。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1308,7 +1308,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "按区域、产品、顾客进行定期销售分析等属于运行控制层的信息处理内容。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1338,7 +1338,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "ERP 理论的形成与发展依次经历 MRP、闭环 MRP、MRP Ⅱ 和 ERP 阶段。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1368,7 +1368,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统具有数据集中统一、应用数学模型、具备预测和控制能力、面向管理和决策等特点。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1398,7 +1398,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "库存物资出入库属于供销业务，财务记账属于财务职能，将该处理综合为一个子系统是把供销和财务职能关联在一起。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1428,7 +1428,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "计算机集成制造系统主要由管理信息系统、计算机辅助设计系统和计算机辅助制造系统组成。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1458,7 +1458,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "管理的基本职能主要包括计划、组织、领导和控制。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1488,7 +1488,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "ERP 系统的核心功能是生产计划与控制管理，其他模块围绕生产计划与控制展开。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1518,7 +1518,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "固定周期的数据处理适合成批处理，不属于联机实时处理方式。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1548,7 +1548,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "ERP 以 MRP（物料需求计划）为核心，并在 MRP Ⅱ 等基础上扩展企业资源管理功能。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1578,7 +1578,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统是由计算机、人等多种要素组成的社会技术系统。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1608,7 +1608,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "MRP Ⅱ 适用于小批量、多品种的生产环境，能够按需求和产品结构组织生产。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1638,7 +1638,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "专家系统属于人工智能与知识工程范畴，不属于管理信息系统范畴。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1668,7 +1668,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统的环境是指组织内外各种因素的综合，而不仅是自然环境或社会环境。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1698,7 +1698,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "ERP 通过精益生产等方式实施，使企业管理体系运行更加顺畅。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1728,7 +1728,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "企业经营计划是计划的最高层次，是企业总目标的具体体现。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1758,7 +1758,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "ERP 在 MRP Ⅱ 基础上向外增加了战略决策功能和供应链管理功能。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1788,7 +1788,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "航空订票系统需要实时处理航班、座位和订票请求，属于实时系统。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1818,7 +1818,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "按本题教材划分，计算机信息处理中数据组织的层次依次为数据、记录、文档、数据库。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1848,7 +1848,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "指针和链用于表示数据项或记录之间的逻辑联系，是数据逻辑组织的两种基本工具。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -1878,7 +1878,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "该排序命令先按员工号降序排列，再按年龄升序排列。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -1908,7 +1908,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "对数据库中数据进行查询、插入、修改和删除属于数据库的数据操纵功能。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1938,7 +1938,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "计算机网络拓扑结构主要取决于负责数据转发与传输的通信子网。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -1968,7 +1968,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "按本题所采用的对应关系，TCP/IP 参考模型中的主机-网络层对应 OSI 参考模型的网络层。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -1998,7 +1998,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "IaaS 是云计算中提供基础设施即服务的类型，本题对应选项 D。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2028,7 +2028,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "敏捷制造强调对市场变化快速响应并灵活组织制造资源，本题按此归类。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2058,7 +2058,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "多媒体数据通常采用压缩/解压技术减少所占存储空间。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2088,7 +2088,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "Intranet 便于企业内部信息共享，对于分支机构分布较广的企业尤为重要。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2118,7 +2118,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "Extranet 将企业间信息交互扩展到供应链，其最重要、最具价值的好处是显著提高供应链中企业的协同效应。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -2148,7 +2148,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "NoSQL 即“Not Only SQL”，既包含非关系型数据库，也可与关系型数据库并存。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2178,7 +2178,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "工资管理系统主要处理人事与财务数据，没有使用物联网技术；其他系统均涉及传感器或联网设备。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2208,7 +2208,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "MapReduce 是谷歌提出的大规模数据分布式并行处理模型。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2238,7 +2238,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "由某些特定对象形成的同类记录的集合构成文件。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2268,7 +2268,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "IBM 从技术视角描述的大数据 4V 特征包括 volume、variety、velocity、veracity，不包括 vertical。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2298,7 +2298,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "某高校学生名单数据规模有限、结构简单，不能称为大数据；其余选项均为海量数据。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2328,7 +2328,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "工业互联网为智能制造环境下的技术创新、制造模式创新和商业模式创新提供技术基础。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2358,7 +2358,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "树型组织是将记录按层次关系建立起来的一种数据组织形式。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -2388,7 +2388,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "交换式局域网通过在交换机端口节点之间建立并发连接来增加带宽。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2418,7 +2418,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "一个存储器上可以存放多个文件，一个文件也可以占用多个存储器。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2448,7 +2448,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "计算机网络共享的资源主要包括硬件、软件与数据。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2478,7 +2478,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "计算机网络与分布式系统的主要区别在于高层软件：分布式系统对用户透明，强调统一管理。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2508,7 +2508,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "在本题所采用的数据库层次中，记录是数据存取的基本单位。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -2538,7 +2538,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "诺兰阶段模型把信息系统的成长过程划分为初装、扩展、控制、集成、数据管理和成熟六个阶段。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2568,7 +2568,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "信息系统发展的阶段理论被称为诺兰阶段模型。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2598,7 +2598,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "MIS 战略规划为后续建设提供依据，可作为将来考核系统开发工作的标准。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2628,7 +2628,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "MIS 战略规划的组织除成立领导小组、进行人员培训外，还包括规定规划工作的进度。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2658,7 +2658,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "BSP 法能保证信息系统独立于企业组织机构，使系统具有较好的适应性。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2688,7 +2688,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "业务过程是指企业管理中必要的、逻辑上相关的、为完成某种管理功能的一组活动。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2718,7 +2718,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "U/C 矩阵是系统规划中用于划分子系统的方法。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -2748,7 +2748,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "定义信息系统总体结构旨在刻画未来信息系统的框架和相应的数据类。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2778,7 +2778,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "结构化系统开发方法在开发策略上强调自上而下，从总体到局部逐步展开。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2808,7 +2808,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "原型法贯彻自下而上的开发策略，通过快速构建原型并不断迭代完善系统。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2838,7 +2838,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "CASE 是 Computer Aided Software Engineering（计算机辅助软件工程）的简称。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2868,7 +2868,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "BPR 是企业流程重组、业务流程重组或业务流程再造的简称，不是企业系统规划法（BSP）。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2898,7 +2898,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "BSP 包括定义业务过程、定义数据类和信息系统总体结构等内容；完成数据库设计属于后续系统设计阶段。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -2928,7 +2928,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "系统规划工作面向全局和长远，主要面向高层管理人员。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -2958,7 +2958,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "企业系统规划法（BSP）的核心是识别业务过程。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -2988,7 +2988,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "大型企业信息系统规划小组通常由企业高层、财务等业务负责人和 IT 咨询人员组成，一般不包括基层员工。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3018,7 +3018,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息系统战略规划的常用方法包括企业信息规划法、关键成功因素法和战略目标集转换法等，不包括螺旋法。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3048,7 +3048,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "系统规划主要提出总体方案、划分子系统并明确相互关系，具体开发顺序和开发计划需结合后续阶段确定，D 说法错误。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3078,7 +3078,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "系统规划阶段的可行性分析包括经济可行性、技术可行性和社会可行性。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3108,7 +3108,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "结构化开发方法是目前应用最普遍的一种信息系统开发方法。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3138,7 +3138,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "表格分配图是管理业务调查中用来描述业务处理与信息流向的工具。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3168,7 +3168,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "系统分析阶段的任务是完成新系统的逻辑设计，构建新系统的逻辑模型。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3198,7 +3198,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据字典的建立应从系统分析阶段开始，并贯穿后续分析与设计过程。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3228,7 +3228,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "在对供、销、存管理信息系统分析时，计划科属于系统外部实体，仓库、供应科、销售科属于内部业务环节。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3258,7 +3258,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "在本题的描述中，数据流也可用来表示对数据文件的存储操作。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3288,7 +3288,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "管理业务流程图用来描述业务处理中的作业顺序。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3318,7 +3318,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统开发过程包含学习、人员对话和管理制度改革等，不包括设备设计过程。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3348,7 +3348,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "决策树和决策表用来描述处理逻辑中的逻辑判断功能。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3378,7 +3378,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "表格分配图是系统分析阶段用来描述管理业务流程的图表。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3408,7 +3408,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "电费按表每月计费，员工个体固定但每月数值变动，属于固定个体变动属性。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3438,7 +3438,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "数据流程图是描述信息系统逻辑模型的主要工具。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3468,7 +3468,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "数据流、处理、数据存储和外部实体四种符号用于绘制数据流程图。故选 A。",
           "explanationAdjusted": false,
           "stemImages": [
             {
@@ -3506,7 +3506,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "数据流程图的基本元素包括数据流、处理功能、外部实体和数据存储。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3536,7 +3536,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统分析报告是系统设计的依据，描述新系统的逻辑模型和需求。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3566,7 +3566,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据的静态特性分析包括数据类型、长度、取值范围以及单位时间内发生的业务量等。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3596,7 +3596,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "具有固定个体变动属性的数据通常存放在周转文件中。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3626,7 +3626,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "系统分析人员既要精通本行业管理业务，又要熟悉计算机技术。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3656,7 +3656,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "绘制数据流程图需要同时绘制原系统和新系统的数据流程图，以便对比分析。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3686,7 +3686,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "成批处理方式适用于固定周期的数据处理，如定期汇总报表。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3716,7 +3716,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据流是数据字典中的重要条目，其具体定义属于数据字典的内容。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3746,7 +3746,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "系统分析的首要任务是弄清用户要求，明确系统目标。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3776,7 +3776,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "判断表由条件、决策规则和应采取的行动三部分组成。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -3806,7 +3806,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "系统分析调查组应包括本单位领导人员，以便协调调查工作。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3836,7 +3836,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "业务流程是指为完成企业目标或任务、逻辑上相关且跨越时空的一系列业务活动。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3866,7 +3866,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "系统分析阶段的主要成果是系统分析说明书，它描述新系统的逻辑模型。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3896,7 +3896,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "物理模型设计是系统设计阶段的任务，主要确定系统的物理实现方案。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -3926,7 +3926,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "磁盘文件既可用于输入也可用于输出，属于输入输出文件。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -3956,7 +3956,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "质数法确定校验位时，用加权和除以模，取所得余数作为校验位。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -3986,7 +3986,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "区间码把数据项分成若干区间，编码中数字的值和位置都代表一定意义。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4016,7 +4016,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "文件设计时首先应设计共享文件，以便统一规划各子系统共用的数据。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4046,7 +4046,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "代码设计工作应在系统分析阶段就开始，以便后续设计统一使用。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -4076,7 +4076,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "周转文件用来存放具有固定个体变动属性的数据。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4106,7 +4106,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "邮政编码按行政区域划分区间进行编码，属于区间码。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4136,7 +4136,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "直接存取文件组织适合随机访问，采用顺序文件处理方式并不合适。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4166,7 +4166,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "检查借方会计科目合计与贷方合计是否一致，采用的是平衡校验。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4196,7 +4196,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "周转文件用于存放具有固定个体变动属性的数据，如每月变化的工资、电费等记录。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4226,7 +4226,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统的吞吐量是指每秒执行的作业数。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -4256,7 +4256,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "绘制新系统的信息系统流程图应以数据流程图为基础。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4286,7 +4286,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "文件按信息流向可分为输入文件、输出文件和输入输出文件。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4316,7 +4316,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "文件的活动率是指文件在更新过程中被处理的记录的百分数。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -4346,7 +4346,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "校验输入月份最大不能超过 12，属于对数据逻辑合理性的校验，即逻辑校验。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4376,7 +4376,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "输出设计应由系统设计员根据用户需要完成。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -4406,7 +4406,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "加权和为 2×4+0×3+1×2+9×1=19，19 除以 11 的余数为 8，故校验位为 8。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4436,7 +4436,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "数据库的概念结构设计在系统分析阶段进行，描述用户视角下的数据模型。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4466,7 +4466,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "信息系统流程图反映计算机的处理流程。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4496,7 +4496,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统设计过程中应先进行输出设计，再根据输出要求进行输入设计。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -4526,7 +4526,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "系统设计阶段的工作包括文件设计、输入输出设计和编写程序设计说明书等，具体程序设计属于系统实施阶段。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4556,7 +4556,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "校验位可以发现抄写错误、易位错误和传输错误，但不能发现原数据本身的错误。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4586,7 +4586,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "概念模型描述的是从用户角度看到的数据库，即信息世界中的数据模型。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4616,7 +4616,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "每位有 8 种选择，3 位字符可组成的代码总数为 8³=512。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4646,7 +4646,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "代码在传输过程中进行校验计算，用以发现传输错误。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4676,7 +4676,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "新系统边界分析旨在确定系统的人机接口，明确人与计算机各自承担的工作。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4706,7 +4706,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "程序设计说明书由系统设计员编写，作为程序员编码的依据。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4736,7 +4736,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "描述系统目标及其与功能模块关系的图称为功能结构图。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4766,7 +4766,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "索引表中被索引文件的每个关键字对应相应的存储地址。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4796,7 +4796,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "直接存取文件组织的实现方法包括直接地址法、相对键法和杂凑法，不包括分块法。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4826,7 +4826,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "折半查找要求线性表以顺序方式存储，并且按关键码值排好序。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4856,7 +4856,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "数据库三级模式结构有利于保持数据独立性。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -4886,7 +4886,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "查找选修“数据库”课程的女学生姓名，需要同时涉及学生关系 S、课程关系 C 和选课关系 SC。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4916,7 +4916,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "第一范式要求关系中的每个属性都是不可分解的，即满足原子性。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -4946,7 +4946,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "在关系数据库设计中，设计关系模式是逻辑设计阶段的任务。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -4976,7 +4976,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "数据的逻辑结构是数据间关系的描述，不涉及在计算机中的存储方式。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5006,7 +5006,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "直接存取系统的处理过程比顺序系统简单直观。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5036,7 +5036,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "对顺序文件采用折半查找通常比顺序扫描检索速度快。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5066,7 +5066,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "检查输入值是否在规定范围内，属于界限校验。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5096,7 +5096,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "通过计算记录个数来检查记录有无遗漏和重复，属于记录计数校验。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5126,7 +5126,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "打印机属于输出设备，不是输入设备；扫描仪、指纹识别和传感器均为输入设备。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5156,7 +5156,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "数据库物理结构设计包括数据的存储结构、存取路径选择和文件组织形式等；文件的逻辑结构不属于物理设计内容。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5186,7 +5186,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "按文件组织方式分类包括顺序文件、索引文件和直接存取文件；周转文件是按用途划分的。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5216,7 +5216,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "概念模型向逻辑模型转换时，联系的转换方式与联系的类型有关，D 说法不对。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5246,7 +5246,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统实施主要包括物理系统的实施、数据准备与录入、系统切换和评价等；系统分析与设计属于实施之前的阶段。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5276,7 +5276,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "程序的效率是指程序能否有效地利用计算机资源，包括运行时间和存储空间等。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5306,7 +5306,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "DO CASE 语句用于按条件执行不同分支，属于选择结构。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5336,7 +5336,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "程序调试的内容包括程序功能测试；峰值负载测试、响应时间测试和恢复能力测试属于系统性能测试。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5366,7 +5366,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "程序总调是将主控制调度程序和各功能模块联结起来进行联合调试。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5396,7 +5396,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "试点过渡法先在小范围试点，新系统只出现局部性问题说明系统基本可行，属于对系统切换的正确描述。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5426,7 +5426,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "调试程序时应当使用错误数据和异常数据，检查程序对异常输入的处理能力。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5456,7 +5456,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "新系统投入运行后与原系统同时运行一段时间，称为并行切换。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5486,7 +5486,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "为便于系统重构和维护，模块划分应适当，既不过大也不过小。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5516,7 +5516,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "集成开发环境是用于辅助应用程序开发的应用软件。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5546,7 +5546,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "分调是调试功能模块内的各个程序，并把它们联系起来进行测试。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5576,7 +5576,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "用空数据文件测试程序能否正常运行，属于用异常数据调试。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5606,7 +5606,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "Do While……Loop 语句用于循环结构。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5636,7 +5636,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "系统开发中强调编好文档，主要目的是便于开发人员与维护人员交流信息。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5666,7 +5666,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统调试中的总调内容包括主控制调度程序调试。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5696,7 +5696,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "程序调试主要是对程序进行语法和逻辑的调试，发现并排除错误。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5726,7 +5726,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "子类通过继承复用父类的属性和方法，并在已有类的基础上生成新类，这种机制称为继承。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5756,7 +5756,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "UML 用例图中的外部 actor 可以是人员，也可以是外部系统。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5786,7 +5786,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "UML 中用例可以用活动图来描述其执行流程。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5816,7 +5816,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "协作图描述协作对象之间的交互和链接，具有对象图的形式。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5846,7 +5846,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "若要描述跨越多个用例的单个对象行为，使用状态图最合适。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -5876,7 +5876,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "信息系统开发历史表现为应用规模逐渐增大、程序设计语言迅速迭代更新等趋势。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5906,7 +5906,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "面向对象方法从数据抽象的角度控制复杂性，并通过组件和服务简化编程任务。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -5936,7 +5936,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "面向对象方法将对象作为需求分析和系统设计的核心，把问题域抽象为相互通信的对象集合。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -5966,7 +5966,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "第二代程序设计语言开发阶段主要解决数据的读入、排序和打印等处理，程序或算法是问题领域与信息系统之间的衔接点。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -5996,7 +5996,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "对象之间通过发送消息请求对方执行操作并作出响应，这种协作机制称为消息传递。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6026,7 +6026,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "继承是联结类的层次模型，使子类具有父类的特征和能力，从而鼓励类的重用。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6056,7 +6056,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "类图不仅显示信息的结构，还描述系统的行为，是面向对象开发方法的支柱。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6086,7 +6086,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "一个用例是用户与计算机之间的一次典型交互作用。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6116,7 +6116,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "在任何给定时刻，一个对象总处于某一特定状态。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6146,7 +6146,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "顺序图表达对象之间基于时间的动态交互关系，着重体现消息传递的时间顺序。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6176,7 +6176,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "面向对象系统分析需确定问题域陈述、识别对象/类、确定属性和服务，并确定对象/类之间的关系。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6206,7 +6206,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "识别接口对象和控制对象后，最重要的是确定三类对象之间的关系，包括静态联系与消息连接。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6236,7 +6236,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "问题领域子系统设计的主要任务是完善对象属性和操作的形式规定，以便对象在物理上实现。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6266,7 +6266,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "集成和测试功能模块时系统配置管理的核心问题是版本控制。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6296,7 +6296,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "常用的软件质量度量标准包括缺陷发现率和缺陷密度等。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6326,7 +6326,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "FTP 是文件传输服务（File Transfer Protocol）的简称。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6356,7 +6356,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "万维网（World Wide Web）又称 WWW。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6386,7 +6386,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "IP 地址由网络号和主机号两部分组成。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6416,7 +6416,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "域名是用文字形式表示的 IP 地址，便于用户记忆和使用。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6446,7 +6446,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "移动终端是指在移动中使用的计算机设备，手机、笔记本等都属于此类设备。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6476,7 +6476,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "Web 服务基于 HTTP 协议传输信息。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6506,7 +6506,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "实现用户与 Web 服务器的动态交互需要依靠 ASP 等服务端动态页面技术。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6536,7 +6536,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "在 Web 客户/服务器工作环境中，Web 服务器起着控制作用。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6566,7 +6566,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "Web 服务器使用 HTTP 协议向浏览器传输包含在各页面中的信息。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6596,7 +6596,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "将数据从 FTP 客户端传输到 FTP 服务器称为数据上传。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6626,7 +6626,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "Web 服务器把信息组织成为分布式的超文本，通过链接相互关联。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6656,7 +6656,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "主机的 IP 地址和主机的域名一一对应。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6686,7 +6686,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "HTML 是一种用于编写 Web 页面的标记语言，即 Web 编程语言。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6716,7 +6716,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "JSP 是一种 Web 动态页面技术。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6746,7 +6746,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "JSP 的 page 指令应写在 JSP 代码的第一行。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6776,7 +6776,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "服务号主要面向企业和组织，个人用户不能申请；订阅号、App、小程序个人可以申请。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6806,7 +6806,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "使用 Web 数据库前必须先加载 JDBC 驱动。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6836,7 +6836,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "项目管理的组织是临时的，项目结束后组织随之解散。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -6866,7 +6866,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "项目需求分析需综合市场需求、社会需求、公众需求以及投资者自身发展需求，确定项目方向和投资可行性。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6896,7 +6896,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "财务可行性主要从项目及投资者角度设计财务方案、进行资本预算并评价项目的财务盈利能力。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -6926,7 +6926,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "企业拥有熟悉管理业务的人员，而专业服务企业具有项目所需技术人员，将开发工作委托给专业服务企业是一种较好选择。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -6956,7 +6956,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "项目实施的过程就是执行项目计划的过程。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -6986,7 +6986,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "项目进展报告是为项目利益相关者编写的，便于其了解项目进展情况。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -7016,7 +7016,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "项目团队建设是项目经理和团队成员的共同职责，旨在营造开放自信的氛围并增强成员认同感。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7046,7 +7046,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "计划不完善和用户需求不明确是引起项目变更的重要原因。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -7076,7 +7076,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "质量保证人员的职责是发现产品和过程的问题，向有关部门报告并督促跟踪问题解决。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -7106,7 +7106,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "项目的成功收尾标志着项目计划任务完成和预期成果实现。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7136,7 +7136,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "确定项目是否可行是在项目启动过程中完成的。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7166,7 +7166,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "项目收尾阶段的主要工作包括项目范围核实、合同收尾和行政收尾，不包括项目团队奖惩。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -7196,7 +7196,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "系统的投资额、投资回收期和运行费用属于直接经济效益评价；工作效率提高属于间接效益。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -7226,7 +7226,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "工作分解结构（WBS）是将项目主要目标分解成易于管理的若干部分而形成的树状图。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7256,7 +7256,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "初步估算的主要依据是可行性研究报告。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -7286,7 +7286,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "自上而下估算方法实质上也是专家评定法。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -7316,7 +7316,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "项目实施与控制主要包括计划执行、项目团队建设和项目冲突管理等；人力资源管理不属于本题所列主要工作。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -7346,7 +7346,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息系统项目变更管理发生在项目实施与控制阶段。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -7376,7 +7376,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "风险识别常用德尔菲法、头脑风暴法和访谈法等；因果图法主要用于质量原因分析，不是风险识别的主要方法。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7406,7 +7406,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "D"
           ],
-          "explanation": "",
+          "explanation": "程序维护负责根据需求变化或硬件环境变化对程序进行部分或全部修改。故选 D。",
           "explanationAdjusted": false
         },
         {
@@ -7436,7 +7436,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统出现缺陷时，修改程序的任务应由系统编程人员完成。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -7466,7 +7466,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "可复用软件成分应结构清晰、具有高度可适性和模块化，不必具有“容易获取”这一属性。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7496,7 +7496,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "C"
           ],
-          "explanation": "",
+          "explanation": "运行管理制度包括系统操作规程、安全保密制度、修改规程、定期维护制度以及运行状况记录和日志归档等。故选 C。",
           "explanationAdjusted": false
         },
         {
@@ -7526,7 +7526,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "系统管理员的重要日常工作包括记录系统运行情况；程序、数据文件和代码维护属于相应维护人员的工作。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7556,7 +7556,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "B"
           ],
-          "explanation": "",
+          "explanation": "系统实施后评价的目的包括检查系统是否达到预期目标、分析管理工作是否完善、提出改进和扩展方向，不包括评估新旧系统谁更节省资源。故选 B。",
           "explanationAdjusted": false
         },
         {
@@ -7586,7 +7586,7 @@ window.QUIZ_COURSES = [
           "answer": [
             "A"
           ],
-          "explanation": "",
+          "explanation": "系统实施后的评价是指将新系统运行性能与预定目标进行比较。故选 A。",
           "explanationAdjusted": false
         },
         {
@@ -7618,7 +7618,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "新兴信息技术能够整合多源数据，云计算提供外部资源服务模式，大数据与云计算结合带来可扩展性、成本节约等优势；但并不能自动保护用户隐私，(D) 错误。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -7650,7 +7650,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "经济全球化表现为生产全球化、跨国公司主导、市场竞争不确定性增强以及市场与贸易全球化；“消除了组织边界”过于绝对，(B) 错误。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -7682,7 +7682,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "信息系统可推动组织结构扁平化、强化对决策的支持并实时监测管理运行动态；它不能取代人实现管理全过程自动化，(B) 错误。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -7714,7 +7714,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息技术发展会带来管理思想、制度和习惯的变化，对员工素质提出更高要求，并带来隐私保护等挑战；D 不属于应关注的挑战，(D) 错误。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -7747,7 +7747,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "获取和使用外部资源时，需要关注数据接入清洗与信息提取、多源异构数据融合、数据质量以及数据权属和共享机制等问题，四项均正确。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -7779,7 +7779,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统是对组织乃至供需链进行全面管理的统合系统，具有多学科交叉、与先进管理方法相结合等特点；它并不等同于可以智能决策的系统，(D) 错误。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -7812,7 +7812,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "管理信息系统的每个功能子系统都可分为业务处理、运行控制、管理控制和战略管理等主要信息处理部分。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -7843,7 +7843,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "MRP Ⅱ 的主计划主要包括生产计划大纲和粗能力需求计划；物料需求计划与车间作业计划属于后续细化计划，不包括在主计划中。故选 CD。",
           "explanationAdjusted": false
         },
         {
@@ -7875,7 +7875,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "ERP 既是先进的管理思想和模式，也是融合企业资源的综合管理系统和商品化软件产品；C 描述的是供应链物流网络，不是 ERP 概念本身，(C) 错误。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -7907,7 +7907,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "A 正确，管理信息系统既是人机系统也是社会技术系统；B 过于绝对，仅整合内部资源不足以必然形成竞争优势，(B) 错误；C、D 均正确。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -7940,7 +7940,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "典型的非关系型数据库包括 key-value 数据库、文档数据库、列族（Column-oriented）数据库和图数据库。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -7972,7 +7972,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "物联网常用技术包括软件无线电、超宽带无线通信和射频识别等；语音识别不属于物联网的基础通信技术。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -8004,7 +8004,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "工业互联网的核心技术体系主要包括边缘计算体系、云端服务体系和标识解析体系等方面。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -8036,7 +8036,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "从管理视角看，大数据具有高速增长性、功能多样性和决策有用性等特征；价值密度低而非价值丰富。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -8069,7 +8069,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "云计算能够实现快速部署、按需服务、资源虚拟化和分布式数据处理。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -8101,7 +8101,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "企业系统规划法（BSP）包括描述企业目标、定义业务过程和定义数据类等内容；识别关键成功因素属于 CSF 法。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -8133,7 +8133,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "Visio、Power Designer 和 Rose 都是常用的 CASE 工具；C# 是编程语言，不属于 CASE 工具。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -8165,7 +8165,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息系统规划面向全局、面向长远的关键问题，确定总体发展战略与结构，并主要面向高层管理人员；详细需求分析属于系统分析阶段。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -8197,7 +8197,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "U/C 矩阵用于描述业务过程与数据类的关系，在系统规划阶段用于划分子系统，U 表示 Use、C 表示 Create；A 表述不准确。故选 BCD。",
           "explanationAdjusted": false
         },
         {
@@ -8230,7 +8230,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "CSF 法的主要步骤包括了解企业或 MIS 战略目标、识别所有成功因素、确定关键成功因素，以及明确各关键因素的性能指标和评估标准。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -8262,7 +8262,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "数据字典主要描述外部实体、处理逻辑、数据结构、数据流、数据存储等条目；数据模型不属于数据字典的内容。故选 BCD。",
           "explanationAdjusted": false
         },
         {
@@ -8294,7 +8294,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "描述处理逻辑的常用工具包括结构英语描述、判断树和判断表；数据字典用于定义数据项，不是处理逻辑描述工具。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -8326,7 +8326,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "数据流程图中处理过程必须有输入和输出数据，子图与父图的数据流应保持一致，数据流不能从外部实体直接流向数据存储；D 说法错误。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -8358,7 +8358,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "结构化系统开发方法主要包括系统分析、系统设计和系统实施等部分，系统规划不属于其组成阶段。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -8391,7 +8391,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "结构化系统开发方法具有自上而下与自下而上结合、用户至上、严格区分开发阶段、标准规范等特点。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -8424,7 +8424,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "系统物理配置方案的设计依据包括系统的吞吐量、响应时间、地域范围和可靠性等。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -8455,7 +8455,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "第二范式要求所有非主属性完全依赖于主码，第三范式要求非主属性直接依赖于主码；A 错在主码可由多个属性组成，D 表述不严谨。故选 BC。",
           "explanationAdjusted": false
         },
         {
@@ -8486,7 +8486,7 @@ window.QUIZ_COURSES = [
             "A",
             "C"
           ],
-          "explanation": "",
+          "explanation": "输出设计内容包括输出设备、输出介质和输出格式等；原始单据格式设计属于输入设计，数据校验方法也属于输入设计。故选 AC。",
           "explanationAdjusted": false
         },
         {
@@ -8518,7 +8518,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "输入设计应遵循减少延迟、减少数据差错和尽量简化过程等原则，内容并非越丰富越好。故选 BCD。",
           "explanationAdjusted": false
         },
         {
@@ -8550,7 +8550,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "鼠标、光笔和智能卡都是输入设备，绘图仪属于输出设备。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -8582,7 +8582,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "结构化程序设计方法采用顺序结构、循环结构和选择结构三种基本逻辑结构编写程序，不包括查询结构。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -8613,7 +8613,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "在 UML 中描述系统软件结构时，应采用组件图和类图；状态图描述状态转换，协作图描述对象协作关系。故选 BC。",
           "explanationAdjusted": false
         },
         {
@@ -8645,7 +8645,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "集成开发环境一般由代码编辑器、调试器、编译器和图形用户界面工具等组成，处理器属于硬件。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -8676,7 +8676,7 @@ window.QUIZ_COURSES = [
             "A",
             "C"
           ],
-          "explanation": "",
+          "explanation": "程序调试包括代码测试和程序功能测试；模块测试、特殊测试属于范围更广的系统测试内容。故选 AC。",
           "explanationAdjusted": false
         },
         {
@@ -8708,7 +8708,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "信息系统的切换方法一般包括并行切换法、试点过渡法和直接切换法，不包括间接切换法。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -8739,7 +8739,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "记录对象静止特征的数据包括公共数据和私有数据两部分，用于描述对象的属性状态。故选 BD。",
           "explanationAdjusted": false
         },
         {
@@ -8771,7 +8771,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "标准建模语言 UML 由 Grady Booch、James Rumbaugh 和 Ivar Jacobson 三人合作推出。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -8803,7 +8803,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "面向对象设计阶段需对实体对象进行增、并、改并识别接口对象和控制对象，确定三类对象之间的关系，完善对象类结构图并组织系统体系结构；A 属于分析阶段。故选 BCD。",
           "explanationAdjusted": false
         },
         {
@@ -8836,7 +8836,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "根据 Coad & Yourdon 的面向对象设计模型，应用系统由问题领域、人机交互、外部接口、数据管理、任务管理和基础对象六个子系统组成。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -8869,7 +8869,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "常用的面向对象系统度量标准包括每个类的加权方法、继承树的深度、子节点数量、对象类间的耦合度等。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -8901,7 +8901,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "MVC 中控制器负责接收用户请求、选择模型进行处理并将处理结果反馈给视图；显示数据是视图的职责。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -8933,7 +8933,7 @@ window.QUIZ_COURSES = [
             "B",
             "C"
           ],
-          "explanation": "",
+          "explanation": "ASP、JSP、PHP 都可以实现动态页面编程；HTML 是静态标记语言。故选 ABC。",
           "explanationAdjusted": false
         },
         {
@@ -8971,7 +8971,7 @@ window.QUIZ_COURSES = [
             "D",
             "E"
           ],
-          "explanation": "",
+          "explanation": "JSP 内置对象包括 request、response、session、application、out 等。故选 ABCDE。",
           "explanationAdjusted": false
         },
         {
@@ -9002,7 +9002,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "JavaBean 要求提供无参构造函数，且方法访问权限需符合规范；B“构造函数可以有参数”、D“方法访问权限没有限制”是错误的。故选 BD。",
           "explanationAdjusted": false
         },
         {
@@ -9034,7 +9034,7 @@ window.QUIZ_COURSES = [
             "B",
             "D"
           ],
-          "explanation": "",
+          "explanation": "企业进行产品推广可借助服务号、订阅号和 App 等移动终端技术；Web 数据库不是推广渠道。故选 ABD。",
           "explanationAdjusted": false
         },
         {
@@ -9067,7 +9067,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "项目计划中常用的工具包括工作分解结构图、工作包、网络图和责任矩阵。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -9099,7 +9099,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "项目成本估算种类包括初步估算、控制估算和最终估算，不包括中期估算。故选 ACD。",
           "explanationAdjusted": false
         },
         {
@@ -9130,7 +9130,7 @@ window.QUIZ_COURSES = [
             "A",
             "B"
           ],
-          "explanation": "",
+          "explanation": "成本估算的常用方法包括自下而上法和自上而下法，固定估算、弹性估算不是成本估算方法。故选 AB。",
           "explanationAdjusted": false
         },
         {
@@ -9163,7 +9163,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "项目冲突的来源包括项目优先权冲突、技术冲突、费用冲突和项目成员个性冲突等。故选 ABCD。",
           "explanationAdjusted": false
         },
         {
@@ -9195,7 +9195,7 @@ window.QUIZ_COURSES = [
             "C",
             "D"
           ],
-          "explanation": "",
+          "explanation": "知识工程研究范畴的广义软件复用包括方法复用、知识复用和标准复用；软件成分复用属于狭义的软件复用。故选 BCD。",
           "explanationAdjusted": false
         }
       ]

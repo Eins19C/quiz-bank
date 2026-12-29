@@ -112,8 +112,21 @@
               <div class="type-summary" id="typeSummary" aria-label="题型分布"></div>
             </div>
             <div class="scope-grid" id="scopeGrid" role="radiogroup" aria-labelledby="scopeTitle"></div>
+            <div class="setup-count" role="group" aria-labelledby="questionCountLabel">
+              <div class="count-copy">
+                <label class="count-label" id="questionCountLabel" for="questionCount">本轮题量</label>
+                <p class="count-hint" id="questionCountHint" aria-live="polite"></p>
+              </div>
+              <div class="count-controls">
+                <div class="count-input-wrap">
+                  <input type="number" id="questionCount" min="1" step="1" inputmode="numeric" placeholder="全部" autocomplete="off" aria-describedby="questionCountHint">
+                  <span class="count-unit" aria-hidden="true">题</span>
+                </div>
+                <button type="button" class="count-all-btn" id="questionCountAll" aria-pressed="true">全部</button>
+              </div>
+            </div>
             <div class="setup-footer">
-              <p class="setup-summary" id="startSummary"></p>
+              <p class="setup-summary" id="startSummary" aria-live="polite"></p>
               <button type="button" class="btn btn-primary btn-start" id="startBtn">
                 <span>开始刷题</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
