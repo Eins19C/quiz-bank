@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""从两份作业题库 docx 提取《管理信息系统》《数据挖掘与机器学习》题库。
+"""从三份作业题库 docx 提取《管理信息系统》《数据挖掘与机器学习》《责任与可续管理》题库。
 
 输出：
     courses.js                          —— window.QUIZ_COURSES
-    assets/mis/*, assets/dm/*           —— 题干/答案中的配图
+    assets/mis/*, assets/dm/* 等        —— 题干/答案中的配图
     tools/courses_extraction_report.txt —— 校验报告
 
 只依赖 Python 标准库，不修改源文档，也不依赖题库目录中已有的 parsed/_raw 文件。
-两门课程客观题的补充解析分别来自 tools/mis_explanations.json 与 tools/dm_explanations.json，逐题校验题号、题干、答案一致后注入。
+三门课程客观题的补充解析分别来自 tools/mis_explanations.json、tools/dm_explanations.json、tools/sustainability_explanations.json，逐题校验题号、题干、答案一致后注入。
 
 用法：
     python -I -X utf8 tools/extract_courses.py
@@ -72,12 +72,34 @@ COURSES = [
         "chapter_count": 8,
         "explanations": TOOLS_DIR / "dm_explanations.json",
     },
+    {
+        "id": "sustainability",
+        "name": "责任与可续管理",
+        "source": Path(r"D:/Antigravity WorkSpace/作业详情_题目与正确答案.docx"),
+        "subtitle": "作业题库（140 道单选题）",
+        "sourceLabel": "学习通《责任与可续管理》作业",
+        "description": "覆盖《责任与可续管理》课程作业的 140 道单选题：可随机刷题、自定义题量、查看解析与复习易错题。",
+        "chapters": [],
+        "objective_prefixes": {"单选题": "single", "多选题": "multiple", "判断题": "judge"},
+        "subjective_prefixes": {},
+        "id_prefixes": {
+            "single": "s", "multiple": "m", "judge": "j",
+            "term": "term", "short": "short",
+        },
+        "chapter_count": 0,
+        "layout": "flat",
+        "default_section": "课程作业",
+        "unit_count": 1,
+        "unit_label": "套作业",
+        "explanations": TOOLS_DIR / "sustainability_explanations.json",
+    },
 ]
 
 TYPE_RE = re.compile(
     r"^[一二三四五六七八九十]+、\s*(单选题|多选题|判断题|名词解释|简答题)\s*[（(]\s*共\s*(\d+)\s*题"
 )
 QUESTION_RE = re.compile(r"^(\d+)\.\s*【第([一二三四五六七八九十]+)章】\s*(.*)$", re.S)
+FLAT_QUESTION_RE = re.compile(r"^(\d+)\.\s*[（(](单选题|多选题|判断题|名词解释|简答题)[）)]\s*(.*)$", re.S)
 OPTION_RE = re.compile(r"^([A-H])\.\s*(.*)$", re.S)
 ANSWER_RE = re.compile(r"^正确答案[：:]\s*(.*)$", re.S)
 DECLARED_RE = re.compile(r"共\s*(\d+)\s*题")
@@ -301,6 +323,8 @@ class CourseExtractor:
 
     def parse(self):
         children = list(self.body)
+        flat_layout = self.config.get("layout") == "flat"
+        default_section = self.config.get("default_section", "课程作业")
         section_name: str | None = None
         section_declared: int | None = None
         section_label: str | None = None
@@ -323,10 +347,15 @@ class CourseExtractor:
                 drawings = drawings_in(child)
 
                 if style.lower().startswith("heading"):
-                    close_current()
                     heading_match = TYPE_RE.match(text)
                     if not heading_match:
+                        if flat_layout:
+                            if text:
+                                self.front_matter.append(text)
+                            continue
+                        close_current()
                         raise ExtractionError(f"{self.config['name']}：无法识别的题型标题 {text!r}")
+                    close_current()
                     section_label = heading_match.group(1)
                     section_declared = int(heading_match.group(2))
                     section_name = (
@@ -343,6 +372,37 @@ class CourseExtractor:
                             "text": text,
                         }
                     )
+                    continue
+
+                flat_match = FLAT_QUESTION_RE.match(text) if flat_layout else None
+                if flat_match:
+                    close_current()
+                    current_label = flat_match.group(2)
+                    current_kind = (
+                        self.config["objective_prefixes"].get(current_label)
+                        or self.config["subjective_prefixes"].get(current_label)
+                    )
+                    if current_kind is None:
+                        raise ExtractionError(f"{self.config['name']}：未配置的题型 {current_label}")
+                    chapter = default_section
+                    current = {
+                        "kind": current_kind,
+                        "label": current_label,
+                        "declared": None,
+                        "number": int(flat_match.group(1)),
+                        "chapter": chapter,
+                        "stem": clean_text(flat_match.group(3)),
+                        "options": [],
+                        "answer_raw": None,
+                        "stem_images_raw": [],
+                        "blocks_raw": [],
+                        "question_index": index,
+                        "unexpected": [],
+                    }
+                    if drawings:
+                        current["stem_images_raw"].extend(drawings)
+                    if not current["stem"]:
+                        raise ExtractionError(f"{self.config['name']}：题干为空（{chapter} 第 {current['number']} 题）")
                     continue
 
                 question_match = QUESTION_RE.match(text)
@@ -648,7 +708,7 @@ class CourseExtractor:
         # 组装课程数据
         obj_counts = Counter(q["type"] for q in objective_questions)
         sub_counts = Counter(q["type"] for q in subjective_items)
-        found_chapters = [chapter for chapter in self.config["chapters"]]
+        found_chapters = [self.config.get("default_section", "课程作业")] if flat_layout else [chapter for chapter in self.config["chapters"]]
         obj_by_section = {chapter: [] for chapter in found_chapters}
         for q in objective_questions:
             obj_by_section[q["section"]].append(q)
@@ -658,6 +718,8 @@ class CourseExtractor:
 
         objective_sections = []
         for chapter in found_chapters:
+            if flat_layout:
+                break
             items = obj_by_section[chapter]
             if not items:
                 continue
@@ -705,6 +767,10 @@ class CourseExtractor:
             "objective": objective,
             "subjective": subjective,
         }
+        if self.config.get("unit_label"):
+            course["unitLabel"] = self.config["unit_label"]
+        if self.config.get("unit_count") is not None:
+            course["unitCount"] = self.config["unit_count"]
 
         stats = {
             "declaredTotal": len(raw_items),
@@ -761,8 +827,8 @@ def write_outputs(courses: list[dict], stats_by_id: dict[str, dict]) -> None:
     header = (
         "/*\n"
         " * 新课程题库数据 —— 由 tools/extract_courses.py 自动生成，请勿手动编辑。\n"
-        " * 包含《管理信息系统》《数据挖掘与机器学习》客观题与主观题。\n"
-        " * 两门课程客观题的解析为站点补充解析（tools/mis_explanations.json、tools/dm_explanations.json）。\n"
+        " * 包含《管理信息系统》《数据挖掘与机器学习》《责任与可续管理》客观题与主观题。\n"
+        " * 三门课程客观题的解析为站点补充解析（tools/mis_explanations.json、tools/dm_explanations.json、tools/sustainability_explanations.json）。\n"
         " * 重新生成：python -I -X utf8 tools/extract_courses.py\n"
         " */\n"
     )
@@ -775,7 +841,7 @@ def write_outputs(courses: list[dict], stats_by_id: dict[str, dict]) -> None:
     lines.append("新课程题库提取校验报告")
     lines.append("=" * 30)
     lines.append(f"生成日期：{date.today().isoformat()}")
-    lines.append("输出文件：courses.js + assets/mis/* + assets/dm/*")
+    lines.append("输出文件：courses.js + assets/mis/* + assets/dm/* + assets/sustainability/*")
     lines.append("")
     for course in courses:
         stats = stats_by_id[course["id"]]

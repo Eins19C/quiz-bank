@@ -2216,7 +2216,7 @@ label {
 
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -2268,6 +2268,11 @@ label {
 .course-card--amber {
   --course-color: #a56225;
   --course-soft: #fbf1e4;
+}
+
+.course-card--purple {
+  --course-color: #6f4fa0;
+  --course-soft: #f0ebf9;
 }
 
 .course-card:hover {

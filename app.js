@@ -1,4 +1,4 @@
-/* 随堂测题库 — 三门课程刷题与主观题查阅（无依赖，可直接双击 index.html 运行） */
+/* 随堂测题库 — 四门课程刷题与主观题查阅（无依赖，可直接双击 index.html 运行） */
 (() => {
   'use strict';
 
@@ -18,6 +18,7 @@
     suijiangce: { accent: 'teal', icon: '随' },
     mis: { accent: 'blue', icon: '管' },
     dm: { accent: 'amber', icon: '挖' },
+    sustainability: { accent: 'purple', icon: '责' },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -37,7 +38,7 @@
     return String(text === undefined || text === null ? '' : text).trim().toLowerCase();
   }
 
-  /* ---------- 构建课程数据（随堂测旧数据 + 两门新课程） ---------- */
+  /* ---------- 构建课程数据（随堂测旧数据 + 三门新课程） ---------- */
 
   function buildCourseBank() {
     const courses = [];
@@ -84,7 +85,7 @@
       });
     });
 
-    if (NEW_COURSES.length < 2) {
+    if (NEW_COURSES.length < 3) {
       loadErrors.push('新课程题库（courses.js）');
     }
 
@@ -209,10 +210,12 @@
   }
 
   function courseUnitLabel(course) {
+    if (course.unitLabel) return course.unitLabel;
     return course.id === 'suijiangce' ? '个练习单元' : '个章节';
   }
 
   function courseUnitCount(course) {
+    if (Number.isFinite(course.unitCount)) return course.unitCount;
     return (course.objective.sections || []).length;
   }
 
